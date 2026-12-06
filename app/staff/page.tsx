@@ -1,5 +1,6 @@
 "use client";
 
+import { sendPendingToPos } from "@/lib/pos";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
@@ -257,6 +258,7 @@ function Dashboard({ email }: { email: string }) {
       .subscribe();
     const poll = setInterval(loadActive, 15000);
     if (typeof Notification !== "undefined") setNotifPerm(Notification.permission);
+    sendPendingToPos(); // paid orders that didn't reach the POS yet (e.g. no internet at the time)
     // Alert sounds: browsers only allow them after the page is touched, every time it
     // opens. Try straight away (installed apps are often allowed), and otherwise switch
     // them on at the first tap anywhere, so nobody has to press a button each time.

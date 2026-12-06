@@ -46,6 +46,8 @@ export type Order = {
   ready_at: string | null;
   paid_at: string | null;
   closed_at: string | null;
+  pos_bill_no?: string | null; // bill number in the Euphoria POS, once copied there
+  pos_error?: string | null; // why it could not be copied (retried automatically)
   order_items?: OrderItem[];
 };
 
