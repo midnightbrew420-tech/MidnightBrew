@@ -139,6 +139,8 @@ const EN = {
   sendTest: "Send test",
   testSent: "Test sent. You should get a notification now, also with the app closed.",
   testFailed: (v) => `Test failed: ${v.why}`,
+  posBill: (v) => `POS bill #${v.n}`,
+  posFailed: (v) => `Not in the POS yet (will retry): ${v.why}`,
   // ---- staff: active orders
   noActive: "No active orders. New QR orders will appear here with an alert.",
   secNew: (v) => `New (${v.n})`,
@@ -383,6 +385,8 @@ const TH: Partial<Record<Key, Msg>> = {
   sendTest: "ส่งทดสอบ",
   testSent: "ส่งทดสอบแล้ว ควรได้รับการแจ้งเตือนตอนนี้ แม้ปิดแอปอยู่",
   testFailed: (v) => `ทดสอบไม่สำเร็จ: ${v.why}`,
+  posBill: (v) => `บิล POS #${v.n}`,
+  posFailed: (v) => `ยังไม่เข้า POS (จะลองใหม่): ${v.why}`,
   noActive: "ยังไม่มีออเดอร์ ออเดอร์ใหม่จาก QR จะแสดงที่นี่พร้อมเสียงเตือน",
   secNew: (v) => `ใหม่ (${v.n})`,
   nothingWaiting: "ไม่มีออเดอร์รอ",

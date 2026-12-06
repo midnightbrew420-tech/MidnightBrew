@@ -1,4 +1,5 @@
 "use client";
+import { sendToPos } from "@/lib/pos";
 import { useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { STAFF_ORDER_PAYMENTS, money } from "@/lib/brand";
@@ -101,6 +102,7 @@ export default function AddItems({ menu, onDone }: { menu: MenuItem[]; onDone: (
       setBusy(false);
       return setErr(e2.message);
     }
+    sendToPos(order.id); // copy the sale into the POS
     setBusy(false);
     setMsg(t("savedMsg", { n: order.order_no, price: money(total), m: payLabel(lang, method) }));
     reset();

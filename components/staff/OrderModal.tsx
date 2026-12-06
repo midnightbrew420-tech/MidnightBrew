@@ -1,4 +1,5 @@
 "use client";
+import { sendToPos } from "@/lib/pos";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { ACTIVE_ORDER_PAYMENTS, money } from "@/lib/brand";
@@ -95,6 +96,10 @@ export default function OrderModal({
           {order.payment_method && (
             <div className="muted small" style={{ marginBottom: 12 }}>
               {t("paidBy")} <strong>{payLabel(lang, order.payment_method)}</strong> · {dateTimeShort(order.paid_at)}
+              {order.pos_bill_no && <> · {t("posBill", { n: order.pos_bill_no })}</>}
+              {order.status === "paid" && !order.pos_bill_no && order.pos_error && (
+                <div style={{ color: "var(--danger, #b42318)" }}>{t("posFailed", { why: order.pos_error })}</div>
+              )}
             </div>
           )}
         </div>
@@ -166,8 +171,10 @@ export default function OrderModal({
                   const t = now();
                   if (
                     await update({ status: "paid", payment_method: method as Order["payment_method"], paid_at: t, closed_at: t, seen: true })
-                  )
+                  ) {
+                    sendToPos(order.id); // copy the sale into the POS
                     onClose();
+                  }
                 }}
               >
                 {t("confirmPay", { m: method ? payLabel(lang, method) : "" })}
